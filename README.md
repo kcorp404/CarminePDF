@@ -6,6 +6,19 @@ Carmine is a native desktop PDF reader and editor by K-CORP. It runs locally wit
 
 [Downloads and checksums](https://github.com/kcorp404/CarminePDF/releases/latest) · [Report an issue](https://github.com/kcorp404/CarminePDF/issues) · [Build status](https://github.com/kcorp404/CarminePDF/actions/workflows/packages.yml)
 
+[Website](https://kcorp404.github.io/CarminePDF/) · [Fill a PDF offline](https://kcorp404.github.io/CarminePDF/fill-pdf-offline.html) · [Rearrange pages](https://kcorp404.github.io/CarminePDF/organize-pdf-pages.html)
+
+[![Carmine PDF with the Field Journal open on Windows](docs/hero.webp)](https://kcorp404.github.io/CarminePDF/)
+
+## Try it on these two documents
+
+| Fill a form | Organize a document |
+| --- | --- |
+| [![Editable workshop form](docs/fields.webp)](docs/fields.webp) | [![Page thumbnails](docs/organize.webp)](docs/organize.webp) |
+| [Workshop form](https://kcorp404.github.io/CarminePDF/workshop.pdf) · Change the name and tick a box. | [Field journal](https://kcorp404.github.io/CarminePDF/field-notes.pdf) · Move the last page to the front. |
+
+Save a copy and reopen it in another viewer. Both files use fictional examples.
+
 ## Install
 
 Windows 10 and 11 x64 are the main targets. Use the unsigned per-user installer or extract the portable ZIP to a writable folder. Keep the DLLs, fonts, models and icons beside the executable.
@@ -38,3 +51,5 @@ Carmine is an independent fork of [PdfCraft v0.11.0](https://github.com/storytol
 ## Support Carmine
 
 If you use Carmine and want to support my work on it, you can [buy me a coffee ☕](https://buymeacoffee.com/KPMUSIC).
+
+[More from K-CORP](https://kcorp404.github.io/) · [KLC](https://github.com/kcorp404/KLC) · [TeleSimple](https://github.com/kcorp404/TeleSimple)
