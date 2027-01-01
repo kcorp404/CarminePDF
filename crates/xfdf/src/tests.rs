@@ -200,6 +200,8 @@ fn xml_exports_preserve_whitespace_in_field_names() {
     }
     let source_bytes = write_full(&src, &SaveOptions::default()).unwrap();
     let src = Document::open(Arc::new(source_bytes.clone())).unwrap();
+    // Full saves refresh the second trailer ID. Compare saves of the same revision.
+    let before_export = write_full(&src, &SaveOptions::default()).unwrap();
     for format in [Format::Xml, Format::Xfdf] {
         let exported = if format == Format::Xfdf { export_xfdf(&src, false, true, "form.pdf") } else { export_data(&src, format) };
         let xml = roxmltree::Document::parse(&exported).unwrap();
@@ -224,7 +226,9 @@ fn xml_exports_preserve_whitespace_in_field_names() {
         let reopened = Document::open(Arc::new(saved)).unwrap();
         assert_eq!(values(&reopened), values(&src), "{format:?}");
     }
-    assert_eq!(write_full(&src, &SaveOptions::default()).unwrap(), source_bytes, "export must not change the source PDF");
+    assert!(!src.is_modified());
+    assert_eq!(src.bytes().as_ref(), &source_bytes);
+    assert_eq!(write_full(&src, &SaveOptions::default()).unwrap(), before_export, "export must not change the source PDF");
 }
 
 #[test]
