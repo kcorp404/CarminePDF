@@ -1,0 +1,31 @@
+name: Document or app problem
+description: Reproduce a PDF, display or installation problem with fictional data.
+body:
+  - type: markdown
+    attributes:
+      value: Please do not attach private PDFs, signatures, credentials, or personal information.
+  - type: input
+    id: setup
+    attributes:
+      label: Carmine version, operating system and package type
+      placeholder: 3.2.0 on Windows 11 x64, portable ZIP
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include how to make a fictional document if the issue depends on one.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+      description: For saved documents, describe what you see after reopening the copy.
+    validations:
+      required: true
+  - type: input
+    id: display
+    attributes:
+      label: GPU and display scaling for visual issues
