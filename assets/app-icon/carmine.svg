@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <clipPath id="tile"><rect width="512" height="512" rx="96"/></clipPath>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0F2847"/>
+    <stop offset="1" stop-color="#091B33"/>
+  </linearGradient>
+  <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#A8C4E0" stroke-width="1.4" opacity=".50"/></pattern>
+</defs>
+<g clip-path="url(#tile)">
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <path d="M0 416H512M0 450H512M0 484H512M34 0V512M68 0V512M102 0V512M410 0V512M444 0V512M478 0V512" stroke="#1A3F6E" stroke-width="1.2" opacity=".35"/>
+  <g transform="rotate(-7 255 256)">
+    <rect x="104" y="62" width="306" height="398" rx="14" fill="#081428" opacity=".40" transform="translate(12 11)"/>
+    <path d="M104 62H345L410 127V446Q410 460 396 460H118Q104 460 104 446Z" fill="#F0F4F9"/>
+    <path d="M104 62H345L410 127V446Q410 460 396 460H118Q104 460 104 446Z" fill="url(#grid)"/>
+    <path d="M345 62V116Q345 127 356 127H410Z" fill="#C2D4E8"/>
+    <path d="M345 62V116Q345 127 356 127H410" fill="none" stroke="#9CBADB" stroke-width="3"/>
+    <path d="M343 183C312 162 280 151 245 156C184 165 148 210 148 262C148 321 188 364 248 369C282 373 316 361 344 342" fill="none" stroke="#0052CC" stroke-width="70" stroke-linecap="butt"/>
+    <path d="M343 183C312 162 280 151 245 156C184 165 148 210 148 262C148 321 188 364 248 369C282 373 316 361 344 342" fill="none" stroke="#007AFF" stroke-width="5" opacity=".8"/>
+    <path d="M143 407H371" stroke="#7DA3C9" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</g>
+</svg>

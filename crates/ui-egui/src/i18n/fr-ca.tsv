@@ -1,0 +1,48 @@
+# French (Canada) catalog: entries that differ from fr.tsv, which supplies everything else.
+# Format: see the header of ja.tsv (context <TAB> source <TAB> translation).
+# Plural forms (see `plural_fr` in i18n/mod.rs): one (0 and 1) | other.
+#
+# Québec usage per the Office québécois de la langue française: no space before ? ! and ; (a
+# non-breaking space stays before : and inside « »), and Québec vocabulary (courriel,
+# infonuagique, numériseur). Written from fr.tsv and the plain meaning of the English labels;
+# no proprietary localisation resource was consulted.
+
+	Carmine works offline. No telemetry, no account, and no cloud processing unless you add a provider.	Carmine fonctionne hors ligne. Pas de télémétrie, pas de compte, et aucun traitement infonuagique sauf si vous ajoutez un fournisseur.
+	Save changes to “{name}” before closing?	Enregistrer les modifications de «{name}» avant de fermer?
+	Each image is measured where pages draw it; an image is replaced only if the result is smaller.	Chaque image est mesurée là où les pages la dessinent; elle n'est remplacée que si le résultat est plus petit.
+	Fields to reset (comma-separated; empty: all)	Champs à réinitialiser (séparés par des virgules; vide : tous)
+	Field names with + - * / and parentheses; put \\ before spaces in names.	Noms de champs avec + - * / et parenthèses; placez \\ devant les espaces dans les noms.
+	Standard fonts; text outside Windows-1252 isn't supported yet.	Polices standard; le texte hors Windows-1252 n'est pas encore pris en charge.
+	Click on the page to add text; each click starts a new box, and ✓ finishes. Drag items to move them, drag a corner to resize, double-click text to edit it.	Cliquez sur la page pour ajouter du texte; chaque clic commence une nouvelle zone, et ✓ termine. Faites glisser les éléments pour les déplacer, faites glisser un coin pour les redimensionner, double-cliquez sur le texte pour le modifier.
+	Each image once, named after the document and page. JPEG images are saved unchanged; others as PNG.	Chaque image une seule fois, nommée d'après le document et la page. Les images JPEG sont enregistrées sans changement; les autres en PNG.
+	Plain text in reading order; pages are separated by form feeds.	Texte brut dans l'ordre de lecture; les pages sont séparées par des sauts de page.
+	Email Address	Adresse courriel
+	Text is compared word by word; the differences are shown on the new file.	Le texte est comparé mot à mot; les différences s'affichent sur le nouveau fichier.
+	Email Addresses	Adresses courriel
+	Text in images isn't found; recognise text (OCR) first.	Le texte dans les images n'est pas trouvé; reconnaissez d'abord le texte (OCR).
+	Save the document afterwards; saving rewrites the whole file so nothing removed stays in it.	Enregistrez ensuite le document; l'enregistrement réécrit tout le fichier afin que rien de retiré n'y reste.
+	Adds invisible text over each word; the page image is not changed	Ajoute du texte invisible sur chaque mot; l'image de la page n'est pas modifiée
+	The document opens without a password; this password is needed to change the restrictions. It's applied when you save.	Le document s'ouvre sans mot de passe; ce mot de passe est nécessaire pour modifier les restrictions. Il est appliqué à l'enregistrement.
+	Recover unsaved documents?	Récupérer les documents non enregistrés?
+	Revert to the previously saved version of “{name}”? Changes since then can't be undone afterwards.	Revenir à la version précédemment enregistrée de «{name}»? Les modifications faites depuis ne pourront plus être annulées.
+	The form asks to be submitted to {u}; Carmine doesn't send form data. Save the document to keep your entries.	Le formulaire demande un envoi vers {u}; Carmine n'envoie pas les données de formulaire. Enregistrez le document pour conserver vos saisies.
+	{name} submits the form to {url}; Carmine doesn't send form data. Save the document to keep your entries.	{name} envoie le formulaire vers {url}; Carmine n'envoie pas les données de formulaire. Enregistrez le document pour conserver vos saisies.
+	The document now conforms to {level}; save it to keep the changes	Le document est maintenant conforme à {level}; enregistrez-le pour conserver les modifications
+	Fixed what could be fixed; 1 problem remains	Ce qui pouvait l'être a été corrigé; il reste 1 problème
+	Fixed what could be fixed; {n} problems remain	Ce qui pouvait l'être a été corrigé; il reste {n} problèmes
+	Drag a rectangle to create a link; double-click a link to edit it	Faites glisser un rectangle pour créer un lien; double-cliquez sur un lien pour le modifier
+	Drag a rectangle on a page to crop it; double-click a page for Set Page Boxes	Faites glisser un rectangle sur une page pour la rogner; double-cliquez sur une page pour Définir les zones de page
+	What word or phrase would you like to search for?	Quel mot ou quelle expression voulez-vous rechercher?
+	This drawing exceeds the snapping limit; only the first paths are used.	Ce dessin dépasse la limite d'accrochage; seuls les premiers tracés sont utilisés.
+	Some page content couldn't be read; snapping uses the rest.	Une partie du contenu de la page n'a pas pu être lue; l'accrochage utilise le reste.
+	This area has too many overlapping paths; intersection snapping is limited.	Cette zone a trop de tracés qui se chevauchent; l'accrochage aux intersections est limité.
+	Open this web page?	Ouvrir cette page web?
+	Write this email?	Écrire ce courriel?
+	Use each image's embedded DPI; use 72 DPI when it is absent.	Utiliser les PPP incorporés de chaque image; utiliser 72 PPP s'ils sont absents.
+	Created a PDF from {n} files; left out: {names}	PDF créé à partir de {n} fichiers; ignorés : {names}
+	None of those files can be made into a PDF; use PDFs, images or .txt files	Aucun de ces fichiers ne peut être converti en PDF; utilisez des PDF, des images ou des fichiers .txt
+	The password is only used to read the file; it isn't saved.	Le mot de passe sert uniquement à lire le fichier; il n'est pas enregistré.
+	Pin a folder to list its newest PDFs here, such as where your scanner or a synced cloud drive saves them.	Épinglez un dossier pour afficher ici ses PDF les plus récents, par exemple celui où votre numériseur ou un stockage infonuagique synchronisé les enregistre.
+	This folder isn't available right now. It may have moved, or its drive or cloud sync is offline.	Ce dossier n'est pas disponible pour le moment. Il a peut-être été déplacé, ou son disque ou sa synchronisation infonuagique est hors ligne.
+	The page's text isn't ready yet; try again in a moment	Le texte de la page n'est pas encore prêt; réessayez dans un instant
+	Created {n} PDFs; left out: {names}	{n} PDF créés; non inclus : {names}

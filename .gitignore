@@ -1,0 +1,21 @@
+*~
+plan/
+/target
+/dist
+/CarmineData
+/packaging/carmine/.work
+*.carmine.bak
+*.carmine.json
+*.pdb
+*.ilk
+/corpus
+/log
+.DS_Store
+/fuzz-out
+/assets/models
+/infra/cdk/.venv
+/infra/cdk/.work
+/infra/cdk/cdk.out
+**/__pycache__/
+# A craft-fonts checkout used as the optional CRAFT_FONTS_DIR build input (CI and releases put it here).
+/craft-fonts

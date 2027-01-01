@@ -1,0 +1,6 @@
+K-Corp brand mark
+
+The project owner supplied this mark for display in Carmine's About window and setup wizard.
+The mark may be distributed as part of Carmine. Reuse outside Carmine requires permission from
+K-Corp. The mark is separate from the MIT and Apache-2.0 licences covering application code and
+third-party components.

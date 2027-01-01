@@ -1,0 +1,156 @@
+# Carmine's offline desktop release contract. The Acrobat inventory is not this denominator.
+# Removing a requirement here never removes an existing implementation.
+version = 1
+
+[[required]]
+reason = "Open, preserve, and save ordinary office documents without losing work."
+ids = [
+  "core.open-pdf", "core.malformed-input-safety", "core.image-filters",
+  "core.open-aes", "core.password-prompt", "core.permissions-enforced",
+  "core.incremental-save", "core.save-as-full-rewrite", "core.copy-on-write-fidelity",
+  "core.write-validity", "core.undo-redo", "core.autosave", "core.crash-recovery",
+  "core.unsaved-changes-prompt", "core.dirty-indicator", "core.drag-drop-open",
+  "core.recent-files", "core.lazy-loading",
+]
+
+[[required]]
+reason = "Read and navigate PDFs quickly in the native desktop window."
+ids = [
+  "view.render-pages", "view.render-transparency", "view.render-cid-fonts",
+  "view.render-image-codecs", "view.deep-zoom-tiles", "view.layout-continuous",
+  "view.layout-single-page", "view.layout-two-up", "view.zoom-actual-size",
+  "view.zoom-fit-page", "view.zoom-fit-width", "view.page-navigation",
+  "view.document-tabs", "view.thumbnails-panel", "view.bookmarks-panel",
+  "view.find", "view.find-next-previous", "view.find-results-panel",
+  "view.text-select", "view.copy-text", "view.theme-light-dark",
+]
+
+[[required]]
+reason = "Make the edits an office user actually needs."
+ids = [
+  "edit.text-edit", "edit.add-text", "edit.image-add", "edit.image-replace",
+  "edit.image-move-resize", "edit.link-create", "edit.link-properties",
+  "organize.rotate-pages", "organize.delete-pages", "organize.drag-reorder",
+  "organize.insert-blank", "organize.insert-from-file", "organize.extract-pages",
+  "organize.duplicate-pages", "organize.combine-files", "organize.crop-tool",
+  "organize.document-properties", "organize.edit-metadata",
+]
+
+[[required]]
+reason = "Annotate, fill, sign, and flatten documents with visible saved appearances."
+ids = [
+  "comment.appearance-generation", "comment.sticky-note", "comment.highlight",
+  "comment.underline", "comment.strikeout", "comment.text-box",
+  "comment.pencil", "comment.rectangle", "comment.arrow",
+  "comment.stamps-custom", "comment.flatten", "form.fill-text",
+  "form.fill-checkbox-radio", "form.fill-choice", "form.appearance-regeneration",
+  "form.auto-detect-fields", "form.fill-sign-text", "form.fill-sign-date",
+  "form.fill-sign-signature", "form.fill-sign-flatten", "form.flatten-fields",
+  "sign.visible-signature", "sign.signature-appearance",
+]
+
+[[required]]
+reason = "Protect private office documents and process scans locally."
+ids = [
+  "protect.password-to-open", "protect.permissions-password",
+  "protect.redact-text", "protect.redact-area", "protect.apply-redactions",
+  "protect.redaction-verification", "protect.remove-hidden-information",
+  "ocr.recognize-text", "ocr.searchable-image", "ocr.ocr-languages",
+]
+
+[[required]]
+reason = "Create, export, and print the common office outputs."
+ids = [
+  "create.blank", "create.from-images", "create.export-docx",
+  "create.export-png", "create.export-jpeg-tiff", "create.export-text",
+  "optimize.reduce-file-size", "print.print-dialog", "print.printer-selection",
+  "print.copies-collate", "print.page-range", "print.scaling",
+  "print.print-preview", "print.grayscale", "misc.installers",
+  "misc.performance-budgets", "a11y.keyboard-only",
+]
+
+[[eliminated]]
+reason = "Carmine is a desktop app with no hosted, browser, cloud, email, or remote workflow. Existing code is retained as source."
+ids = [
+  "core.web-recovery", "view.web-app", "misc.web-deploy",
+  "ocr.ocr-web", "sign.web-signing", "misc.send-email",
+  "form.submit-form",
+]
+
+[[eliminated]]
+reason = "PDF scripting and authoring automation are outside the offline editor contract. Existing defensive parsing stays."
+ids = [
+  "edit.action-javascript", "form.js-host", "form.js-debugger",
+  "form.edit-all-javascripts", "form.folder-level-js",
+  "misc.action-javascript-step", "misc.custom-commands",
+]
+
+[[eliminated]]
+reason = "Office users can keep and extract existing attachments; creating portfolios and attaching files is not required."
+ids = [
+  "organize.attachments-add", "organize.attachments-delete",
+  "organize.attachments-description", "organize.portfolio-view",
+  "organize.portfolio-extract", "organize.portfolio-create",
+  "protect.encrypt-attachments-only",
+]
+
+[[eliminated]]
+reason = "Print-shop production and archival standards are specialist workflows, not office editing."
+ids = [
+  "optimize.preflight", "optimize.preflight-fix", "optimize.preflight-profiles",
+  "optimize.preflight-single-checks", "optimize.preflight-single-fixups",
+  "optimize.preflight-custom-profiles", "optimize.preflight-profile-exchange",
+  "optimize.preflight-results", "optimize.preflight-reports",
+  "optimize.pdfx-validate", "optimize.pdfx-convert", "optimize.pdfua-validate",
+  "print.separations", "print.total-area-coverage", "print.overprint-preview",
+  "print.ink-manager", "print.trap-presets", "print.jdf",
+]
+
+[[eliminated]]
+reason = "Rich media, 3D, and production audio are outside office PDF reading."
+ids = [
+  "view.model-tree", "comment.record-audio", "misc.rich-media-playback",
+  "misc.3d-view", "misc.legacy-multimedia",
+]
+
+[[eliminated]]
+reason = "Advanced trust services need network or enterprise infrastructure. Basic local signing remains required."
+ids = [
+  "sign.pkcs11", "sign.timestamp-servers", "sign.ltv",
+  "sign.ocsp-crl", "protect.certificate-encryption",
+  "protect.recipient-permissions",
+]
+
+[[eliminated]]
+reason = "Spreadsheet and slide reconstruction from PDF is not reliable native PDF editing. Word export remains required."
+ids = ["create.export-xlsx", "create.export-pptx", "create.from-office"]
+
+[[gate]]
+id = "windows-offline-package"
+status = "verified"
+evidence = "2026-10-15 network-disabled Windows Sandbox: installer and portable app launched; docs/CARMINE_ENGINE_REVIEW.md."
+
+[[gate]]
+id = "macos-package"
+status = "pending"
+evidence = "Workflow and package script have syntax checks; no macOS runner build or launch result yet."
+
+[[gate]]
+id = "linux-deb-package"
+status = "pending"
+evidence = "Workflow and package script have syntax checks; no Ubuntu runner build or launch result yet."
+
+[[gate]]
+id = "physical-print"
+status = "pending"
+evidence = "Windows virtual printer passed; physical page output, copies, and duplex remain unverified."
+
+[[gate]]
+id = "broad-document-corpus"
+status = "pending"
+evidence = "Synthetic roundtrips and qpdf checks passed; diverse real documents remain untested."
+
+[[gate]]
+id = "offline-audit"
+status = "pending"
+evidence = "No runtime cloud dependency is intended; external URL and opt-in automation paths still need a final behavior audit."

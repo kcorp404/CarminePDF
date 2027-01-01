@@ -1,0 +1,107 @@
+name: Native desktop packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Target platform
+        type: choice
+        options: [both, macOS, Linux]
+        default: both
+      publish:
+        description: Upload verified packages to the existing release for this version
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: carmine-packages-${{ github.ref }}-${{ inputs.platform }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and verify on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    env:
+      CARGO_PROFILE_RELEASE_LTO: "false"
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+      CARGO_PROFILE_RELEASE_OPT_LEVEL: "2"
+      CARGO_PROFILE_RELEASE_STRIP: symbols
+      CRAFT_FONTS_DIR: ${{ github.workspace }}/craft-fonts
+      CRAFT_FONTS_REQUIRED: "1"
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.platform == 'macOS' && '["macos-26"]' || inputs.platform == 'Linux' && '["ubuntu-24.04"]' || '["ubuntu-24.04","macos-26"]') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read release version
+        run: |
+          version=$(awk -F '"' '/^version = / {print $2;exit}' Cargo.toml)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v4
+        with:
+          repository: storytold/craft-fonts
+          ref: abb83316d96aa59c1cf64784289e378fe9fa5695
+          path: craft-fonts
+          persist-credentials: false
+      - name: Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libgtk-3-dev libssl-dev libdbus-1-dev libasound2-dev desktop-file-utils libarchive-tools rpm zstd
+      - name: Rust
+        run: |
+          rustup toolchain install stable --profile minimal --no-self-update
+          rustup default stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+      - name: Build and verify
+        run: |
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            bash packaging/carmine/linux/package.sh
+            cd dist/release
+            sha256sum *.rpm *.deb *.pkg.tar.zst *.tar.gz > SHA256SUMS-linux.txt
+          else
+            bash packaging/carmine/macos/package.sh
+            cd dist/release
+            hdiutil verify *.dmg
+            shasum -a 256 *.dmg > SHA256SUMS-macos.txt
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Carmine-${{ runner.os }}
+          path: |
+            dist/release/*
+            !dist/release/*.zip
+          compression-level: 0
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: Carmine-*
+          path: dist
+          merge-multiple: true
+      - name: Attach to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          version=$(ls Carmine-* | head -1 | cut -d- -f2)
+          gh release upload "v$version" ./* --repo "$GITHUB_REPOSITORY" --clobber

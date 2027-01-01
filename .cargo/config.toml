@@ -1,0 +1,8 @@
+[alias]
+xtask = "run -p xtask --"
+
+[env]
+# UI tests render through kittest, which prefers a CPU adapter: WARP on Windows. With the system
+# DXC validator WARP loses the device ("RequestDeviceError: Device(Lost)"); FXC works, as the app
+# itself chooses for WARP (apps/pdfcraft/src/main.rs, configure_gpu). Processes cargo runs only.
+WGPU_DX12_COMPILER = { value = "fxc", force = false }

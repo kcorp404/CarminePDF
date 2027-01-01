@@ -1,0 +1,26 @@
+[package]
+name = "pdfcraft-print"
+description = "Printing: page selection, sizing (fit, actual, shrink, custom), multiple pages per sheet, booklets, posters, comments & forms; print-ready PDF and the system spooler"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+craft-print = { workspace = true }
+pdfcraft-cos = { workspace = true }
+pdfcraft-content = { workspace = true }
+pdfcraft-model = { workspace = true }
+thiserror = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+# Unpredictable print-job files under LocalAppData. Already in the workspace lock.
+tempfile = "3.27"
+# Vendored so the pdfium feature cannot download a renderer. See vendor/winprint.
+winprint = { path = "../../vendor/winprint", default-features = false }
+
+[target.'cfg(windows)'.dev-dependencies]
+# Virtual file printers for the release-gate print check. Not linked into the app.
+winprint = { path = "../../vendor/winprint", default-features = false, features = ["test-utils"] }
